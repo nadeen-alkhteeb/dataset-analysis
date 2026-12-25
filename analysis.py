@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 
 df = pd.read_csv('data/dataset.csv')
@@ -23,3 +24,15 @@ print('TOP 5:\n', top5[['Id', 'Neighborhood', 'SalePrice', 'PricePerSqFt']])
 
 grouped = df_clean.groupby('Neighborhood')['SalePrice'].agg(['mean', 'count'])
 print('GROUPED:\n', grouped.head(5))
+
+# NumPy analysis on SalePrice
+prices = df_clean['SalePrice'].to_numpy()
+print('NUMPY MEAN:', np.mean(prices))
+# Pandas std uses ddof=1 (sample) by default, while NumPy std uses ddof=0 (population) by default.
+print('NUMPY STD (ddof=0):', np.std(prices))
+print('PANDAS STD (ddof=1):', df_clean['SalePrice'].std())
+print('MAX PRICE:', np.max(prices), 'AT INDEX:', np.argmax(prices))
+tier = np.where(prices >= 250000, 'High', 'Standard')
+print('HIGH TIER COUNT:', int(np.sum(tier == 'High')))
+norm = (prices - prices.mean()) / prices.std()
+print('NORMALIZED SAMPLE:', norm[:5])
