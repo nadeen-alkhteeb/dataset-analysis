@@ -44,4 +44,6 @@ summary.to_csv("results/summary.csv")
 print("SAVED: results/summary.csv")
 x = df_clean["SalePrice"].to_numpy()
 df_clean["SalePrice_ZScore"] = (x - x.mean()) / x.std()
-print("Z-SCORE HEAD 5:", df_clean["SalePrice_ZScore"].head(5).tolist())
+
+print("Z-SCORE HEAD 5:", df_clean["SalePrice_wrong"].head(5).tolist())
+
