@@ -36,3 +36,9 @@ tier = np.where(prices >= 250000, 'High', 'Standard')
 print('HIGH TIER COUNT:', int(np.sum(tier == 'High')))
 norm = (prices - prices.mean()) / prices.std()
 print('NORMALIZED SAMPLE:', norm[:5])
+import os
+
+os.makedirs("results", exist_ok=True)
+summary = df_clean.groupby("Neighborhood")["SalePrice"].agg(["mean", "max"])
+summary.to_csv("results/summary.csv")
+print("SAVED: results/summary.csv")
